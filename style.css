@@ -13,3 +13,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:360px){.top nav{gap:2px}.top nav a{font-size:11px;padding-inline:4px}.top-inner{gap:7px}}
 button:disabled{opacity:.55;cursor:not-allowed}
 #qr-art svg{width:min(176px,100%);height:auto}#barcode-art{width:auto;height:auto;max-width:100%}
+@media(max-width:740px){.stat:nth-child(3) .metric{font-size:clamp(14px,4.1vw,19px)}}

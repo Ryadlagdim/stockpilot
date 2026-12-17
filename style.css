@@ -12,3 +12,4 @@ main{padding:30px 0 0}.hero{color:white;position:relative;isolation:isolate;over
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:360px){.top nav{gap:2px}.top nav a{font-size:11px;padding-inline:4px}.top-inner{gap:7px}}
 button:disabled{opacity:.55;cursor:not-allowed}
+#qr-art svg{width:min(176px,100%);height:auto}#barcode-art{width:auto;height:auto;max-width:100%}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172725">
+<meta name="description" content="StockPilot : gestion de stock, mouvements, alertes et étiquettes QR et codes-barres. Application locale sans serveur.">
+<title>StockPilot | Gestion de stock</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c8ef79'/%3E%3Cpath d='M9 15 20 9l11 6v11l-11 6-11-6zm0 0 11 6 11-6m-11 6v11' fill='none' stroke='%23172725' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inventaire">Aller à l’inventaire</a>
+<header class="top"><div class="shell top-inner">
+  <a href="#top" class="brand" aria-label="StockPilot, accueil"><span class="brand-icon" data-icon="box"></span><span>Stock<span class="brand-light">Pilot</span></span></a>
+  <nav aria-label="Navigation principale"><a href="#inventaire">Inventaire</a><a href="#mouvements">Mouvements</a></nav>
+  <span class="local"><i></i> Espace local</span>
+</div></header>
+<main id="top" class="shell">
+  <div id="storage-error" class="notice" hidden role="alert"></div>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy"><div class="eyebrow"><span>01</span> / ESPACE INVENTAIRE</div><h1 id="page-title">Gestion de stock</h1><p>Suivez vos produits, vos entrées et vos sorties.</p></div>
+    <div class="hero-actions"><button class="btn on-dark" type="button" id="scan"><span data-icon="scan"></span> Scanner</button><button class="btn primary" type="button" id="add"><span data-icon="plus"></span> Nouveau produit</button></div>
+  </section>
+  <section id="stats" class="stats" aria-label="Indicateurs de stock"></section>
+  <div class="overview">
+    <section class="panel summary" aria-labelledby="allocation-title"><div class="panel-head"><div><p class="kicker">RÉPARTITION</p><h2 id="allocation-title">Stock par catégorie</h2></div><span class="square" data-icon="chart"></span></div><div id="allocation"></div></section>
+    <section class="panel summary" aria-labelledby="alerts-title"><div class="panel-head"><div><p class="kicker">À SURVEILLER</p><h2 id="alerts-title">Alertes de stock</h2></div><span class="square amber" data-icon="alert"></span></div><div id="alerts"></div></section>
+  </div>
+  <section class="panel inventory" id="inventaire" aria-labelledby="inventory-title">
+    <div class="panel-head inventory-head"><div><p class="kicker">CATALOGUE</p><h2 id="inventory-title">Inventaire <span class="count" id="total-count"></span></h2></div><div class="io"><button type="button" class="btn" id="import"><span data-icon="upload"></span> Importer CSV</button><button class="btn" type="button" id="export"><span data-icon="download"></span> Exporter CSV</button></div></div>
+    <div class="filters"><label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Rechercher dans l’inventaire" placeholder="Nom, référence ou code-barres…"></label><select id="category" aria-label="Filtrer par catégorie"></select><select id="status" aria-label="Filtrer par niveau de stock"><option value="all">Tous les niveaux</option><option value="low">Stock bas ou rupture</option><option value="out">Rupture</option><option value="ok">En stock</option></select><select id="sort" aria-label="Trier les produits"><option value="name">Trier : nom A–Z</option><option value="quantity">Trier : quantité ↑</option><option value="value">Trier : valeur ↓</option></select></div>
+    <div id="results"></div><div id="result-count" class="panel-foot" aria-live="polite"></div>
+  </section>
+  <section class="panel inventory" id="mouvements" aria-labelledby="moves-title"><div class="panel-head inventory-head"><div><p class="kicker">TRAÇABILITÉ LOCALE</p><h2 id="moves-title">Mouvements</h2></div><button type="button" class="btn" id="history-more" hidden>Tout afficher</button></div><div id="history"></div></section>
+  <footer><strong>StockPilot</strong><p>Les données restent dans ce navigateur. Pas de compte ni de synchronisation. Exportez un CSV pour sauvegarder votre catalogue.</p><button type="button" class="all-link" id="blank" hidden>Retirer les exemples</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modal-title"><div class="modal-head"><div><p class="kicker" id="modal-kicker"></p><h2 id="modal-title"></h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Fermer"><span data-icon="x"></span></button></div><div class="modal-body" id="modal-body"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="vendor.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
